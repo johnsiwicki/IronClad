@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Ironclod: Night Dirt Series</title>
+<meta name="description" content="Six monster trucks, three laps, one row of junk cars. A 3D dirt racing game that runs in your browser.">
+<meta name="theme-color" content="#17110d">
+<meta property="og:title" content="Ironclod: Night Dirt Series">
+<meta property="og:description" content="Six monster trucks, three laps, one row of junk cars. Race it in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2317110d'/><circle cx='16' cy='16' r='11' fill='none' stroke='%23d8a11d' stroke-width='6' stroke-dasharray='4 2.9'/><circle cx='16' cy='16' r='4' fill='%23e26a1c'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="load">
+<canvas id="c" aria-label="Monster truck race"></canvas>
+<div id="load"><h1>Ironclod</h1><p>Packing the dirt…</p></div>
+
+<section id="menu" class="scr" aria-label="Choose your truck">
+  <header><h1>Ironclod</h1><p>Night Dirt Series</p></header>
+  <div class="card">
+    <div class="pick"><button id="prev" aria-label="Previous truck">‹</button><span id="tnum"></span><button id="next" aria-label="Next truck">›</button></div>
+    <h2 id="tname" aria-live="polite"></h2>
+    <p id="tline"></p><p id="tdrv"></p>
+    <div id="stats"></div>
+    <div class="seg" role="group" aria-label="Difficulty"><button data-d="0">Rookie</button><button data-d="1">Pro</button><button data-d="2">Legend</button></div>
+    <button id="go" class="big">Race</button>
+    <p id="best"></p>
+  </div>
+  <p class="keys"><span><kbd>W A S D</kbd> or arrows to drive</span><span><kbd>Shift</kbd> nitro</span><span><kbd>Space</kbd> slide</span><span><kbd>C</kbd> camera</span><span><kbd>R</kbd> reset</span></p>
+</section>
+
+<section id="hud" aria-hidden="true">
+  <div class="tl"><div class="pos"><b id="pos">1</b><i id="posx">st</i></div><div class="lt"><div><span>Lap</span><b id="lap">1/3</b></div><div><span>Time</span><b id="time">0:00.00</b></div></div></div>
+  <canvas id="map"></canvas>
+  <div class="br"><div class="spd"><b id="mph">0</b><span>mph</span></div><div id="nitw"><span>Nitro</span><div><i id="nit"></i></div></div></div>
+</section>
+<div id="toast" role="status"></div>
+<button id="pausebtn" aria-label="Pause">❚❚</button>
+<div id="touch"><div><button data-t="l" aria-label="Steer left">◀</button><button data-t="r" aria-label="Steer right">▶</button></div><div><button data-t="n" class="n">Nitro</button><button data-t="b" class="b">Brake</button><button data-t="g" class="g">Gas</button></div></div>
+
+<section id="pause" class="scr sheet" aria-label="Paused"><div class="panel"><h2>Paused</h2><button id="resume" class="big">Keep racing</button><button id="restart">Restart race</button><button class="tomenu">Change truck</button><button id="mute" aria-pressed="false">Sound on</button></div></section>
+<section id="results" class="scr sheet" aria-label="Results"><div class="panel wide"><h2 id="rpos"></h2><p id="rsub"></p><table><tbody id="rtab"></tbody></table><div id="rfacts"></div><button id="again" class="big">Race again</button><button class="tomenu">Change truck</button></div></section>
+<script src="game.js" defer></script>
+</body>
+</html>
